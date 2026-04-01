@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts for a modern, sleek look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Our stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <title>PaoTube Downloader</title>
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Title Bar for dragging the window -->
+    <div class="title-bar">
+        <div class="title-text">PaoTube Pro</div>
+        <div class="window-controls">
+            <button id="btn-minimize" class="control-btn" title="Minimizar">_</button>
+            <button id="btn-close" class="control-btn close" title="Cerrar">✕</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="glass-panel">
+            <header>
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" fill="url(#paint0_linear)"/>
+                        <path d="M15.46 11.23L10.51 8.3C9.92 7.95 9.17 8.35 9.17 9.04V14.96C9.17 15.65 9.92 16.05 10.51 15.7L15.46 12.77C15.99 12.45 15.99 11.55 15.46 11.23Z" fill="#1C1C24"/>
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#FF3366" />
+                                <stop offset="1" stop-color="#9933FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <h1>PaoTube</h1>
+                </div>
+                <p class="subtitle">Descarga videos y audios de YouTube en máxima calidad.</p>
+            </header>
+
+            <main>
+                <form id="download-form">
+                    <div class="input-group">
+                        <label for="url-input">URL del Video</label>
+                        <div class="input-wrapper">
+                            <input type="url" id="url-input" placeholder="https://www.youtube.com/watch?v=..." required>
+                            <span class="tooltip hidden" id="url-tooltip">URL no válida</span>
+                        </div>
+                    </div>
+
+                    <div id="video-preview-container" class="hidden">
+                        <div id="video-title" class="video-title"></div>
+                        <img id="video-preview-img" src="" alt="Vista previa del video">
+                    </div>
+
+                    <div class="format-selector">
+                        <label class="radio-pill">
+                            <input type="radio" name="format" value="video" checked>
+                            <span class="pill-slider"></span>
+                            <span class="pill-text">🎬 Video (MP4)</span>
+                        </label>
+                        <label class="radio-pill">
+                            <input type="radio" name="format" value="audio">
+                            <span class="pill-slider"></span>
+                            <span class="pill-text">🎵 Solo Audio (MP3)</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn-download" id="download-btn">
+                        <span class="btn-text">Iniciar Descarga</span>
+                        <div class="btn-glow"></div>
+                    </button>
+                </form>
+
+                <div class="progress-container hidden" id="progress-container">
+                    <div class="status-text">
+                        <span id="status-message">Conectando...</span>
+                        <span id="status-percent">0%</span>
+                    </div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progress-bar" style="width: 0%"></div>
+                    </div>
+                    
+                    <button id="btn-locate" class="btn-locate hidden">📂 Mostrar en la carpeta</button>
+                </div>
+
+                <div id="notification-area" class="notification hidden">
+                    <!-- Notifications injection -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="renderer.js"></script>
+</body>
+</html>
