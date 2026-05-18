@@ -47,11 +47,27 @@
             </header>
 
             <main>
+                <!-- Chrome Sync Card -->
+                <div class="chrome-sync-card" id="chrome-sync-card">
+                    <div class="sync-info">
+                        <span class="sync-dot" id="sync-dot"></span>
+                        <span class="sync-subtitle" id="sync-status-msg">Cargando estado...</span>
+                    </div>
+                    <button type="button" class="btn-sync" id="btn-sync-chrome">Sincronizar YouTube</button>
+                </div>
+
                 <form id="download-form">
                     <div class="input-group">
                         <label for="url-input">URL del Video</label>
                         <div class="input-wrapper">
                             <input type="url" id="url-input" placeholder="https://www.youtube.com/watch?v=..." required>
+                            <button type="button" id="btn-paste" class="btn-paste" title="Pegar URL">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                                </svg>
+                                <span>Pegar</span>
+                            </button>
                             <span class="tooltip hidden" id="url-tooltip">URL no válida</span>
                         </div>
                     </div>
@@ -97,6 +113,32 @@
                 </div>
             </main>
         </div>
+    </div>
+
+    <!-- Menú contextual custom -->
+    <div id="context-menu" class="context-menu hidden">
+        <button class="context-item" id="ctx-paste">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Pegar
+        </button>
+        <button class="context-item" id="ctx-copy">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copiar
+        </button>
+        <div class="context-separator"></div>
+        <button class="context-item" id="ctx-select-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"></polyline>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            Seleccionar todo
+        </button>
     </div>
 
     <!-- Scripts -->

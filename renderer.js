@@ -13,11 +13,149 @@ const videoPreviewContainer = document.getElementById('video-preview-container')
 const videoPreviewImg = document.getElementById('video-preview-img');
 const videoTitle = document.getElementById('video-title');
 const btnLocate = document.getElementById('btn-locate');
+const btnPaste = document.getElementById('btn-paste');
 
 const btnClose = document.getElementById('btn-close');
 const btnMinimize = document.getElementById('btn-minimize');
 
+const chromeSyncCard = document.getElementById('chrome-sync-card');
+const syncStatusMsg = document.getElementById('sync-status-msg');
+const btnSyncChrome = document.getElementById('btn-sync-chrome');
+
 let lastFilePath = null;
+
+async function updateSyncStatus() {
+    try {
+        const { hasCookiesFile } = await window.electronAPI.checkSyncStatus();
+        if (hasCookiesFile) {
+            chromeSyncCard.classList.remove('error');
+            chromeSyncCard.classList.add('synced');
+            syncStatusMsg.innerHTML = 'YouTube sincronizado';
+            btnSyncChrome.textContent = 'Resincronizar';
+            btnSyncChrome.classList.add('synced');
+        } else {
+            chromeSyncCard.classList.remove('synced');
+            chromeSyncCard.classList.remove('error');
+            syncStatusMsg.innerHTML = 'Sincroniza tu cuenta de YouTube para descargar videos protegidos/privados';
+            btnSyncChrome.textContent = 'Sincronizar YouTube';
+            btnSyncChrome.classList.remove('synced');
+        }
+    } catch (e) {
+        console.error(e);
+    }
+}
+
+btnSyncChrome.addEventListener('click', async () => {
+    btnSyncChrome.disabled = true;
+    btnSyncChrome.classList.add('syncing');
+    btnSyncChrome.textContent = 'Procesando...';
+    syncStatusMsg.textContent = 'Abriendo ventana de inicio de sesión...';
+    chromeSyncCard.classList.remove('synced');
+    chromeSyncCard.classList.remove('error');
+
+    try {
+        await window.electronAPI.syncChrome();
+        chromeSyncCard.classList.add('synced');
+        syncStatusMsg.textContent = '¡Sincronización exitosa!';
+        showNotification('Sesión de YouTube sincronizada exitosamente.', 'success');
+    } catch (err) {
+        chromeSyncCard.classList.add('error');
+        syncStatusMsg.textContent = `Error: ${err.message || 'No se pudo sincronizar'}`;
+        showNotification('Error al sincronizar sesión.', 'error');
+    } finally {
+        btnSyncChrome.disabled = false;
+        btnSyncChrome.classList.remove('syncing');
+        await updateSyncStatus();
+    }
+});
+
+// Run check on startup
+updateSyncStatus();
+
+// Boton Pegar
+btnPaste.addEventListener('click', async () => {
+    try {
+        const text = await navigator.clipboard.readText();
+        urlInput.value = text;
+        // Dispara la validación en vivo como si el usuario hubiera escrito
+        urlInput.dispatchEvent(new Event('input'));
+        // Feedback visual momentáneo (verde)
+        btnPaste.classList.add('pasted');
+        setTimeout(() => btnPaste.classList.remove('pasted'), 1200);
+    } catch (err) {
+        console.warn('[PaoTube] No se pudo leer el portapapeles:', err);
+    }
+});
+
+// ── Menú contextual custom ──
+const contextMenu = document.getElementById('context-menu');
+const ctxPaste    = document.getElementById('ctx-paste');
+const ctxCopy     = document.getElementById('ctx-copy');
+const ctxSelectAll = document.getElementById('ctx-select-all');
+
+function showContextMenu(x, y) {
+    contextMenu.classList.remove('hidden');
+    // Ajuste para que no se salga de la ventana
+    const menuW = 168;
+    const menuH = 110;
+    const safeX = Math.min(x, window.innerWidth  - menuW - 8);
+    const safeY = Math.min(y, window.innerHeight - menuH - 8);
+    contextMenu.style.left = safeX + 'px';
+    contextMenu.style.top  = safeY + 'px';
+    // Reinicia la animación
+    contextMenu.style.animation = 'none';
+    contextMenu.offsetHeight; // reflow
+    contextMenu.style.animation = '';
+}
+
+function hideContextMenu() {
+    contextMenu.classList.add('hidden');
+}
+
+// Solo en el input bloqueamos el menú nativo y mostramos el nuestro
+urlInput.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+    showContextMenu(e.clientX, e.clientY);
+});
+
+// Cerrar al hacer click fuera
+document.addEventListener('click', (e) => {
+    if (!contextMenu.contains(e.target)) hideContextMenu();
+});
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') hideContextMenu();
+});
+
+// Accion: Pegar
+ctxPaste.addEventListener('click', async () => {
+    hideContextMenu();
+    try {
+        const text = await navigator.clipboard.readText();
+        urlInput.value = text;
+        urlInput.dispatchEvent(new Event('input'));
+        urlInput.focus();
+    } catch (err) {
+        console.warn('[PaoTube] No se pudo leer el portapapeles:', err);
+    }
+});
+
+// Accion: Copiar
+ctxCopy.addEventListener('click', async () => {
+    hideContextMenu();
+    const text = urlInput.value;
+    if (text) {
+        await navigator.clipboard.writeText(text);
+    }
+    urlInput.focus();
+});
+
+// Accion: Seleccionar todo
+ctxSelectAll.addEventListener('click', () => {
+    hideContextMenu();
+    urlInput.focus();
+    urlInput.select();
+});
 
 // Botones de Ventana
 btnClose.addEventListener('click', () => {

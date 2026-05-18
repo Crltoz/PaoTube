@@ -8,5 +8,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     onDownloadLog: (callback) => ipcRenderer.on('download-log', callback),
     openFileFolder: (filePath) => ipcRenderer.send('open-file-folder', filePath),
     closeApp: () => ipcRenderer.send('window-close'),
-    minimizeApp: () => ipcRenderer.send('window-minimize')
+    minimizeApp: () => ipcRenderer.send('window-minimize'),
+    syncChrome: () => ipcRenderer.invoke('sync-chrome'),
+    checkSyncStatus: () => ipcRenderer.invoke('check-sync-status')
 });

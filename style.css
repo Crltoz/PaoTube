@@ -242,7 +242,7 @@ input[type="url"] {
     background: rgba(0, 0, 0, 0.3);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-md);
-    padding: 14px 16px;
+    padding: 14px 90px 14px 16px; /* padding-right extra para el botón pegar */
     color: var(--text-primary);
     font-size: 15px;
     font-family: var(--font-body);
@@ -273,6 +273,49 @@ input[type="url"].valid {
 
 .input-wrapper {
     position: relative;
+}
+
+/* Boton Pegar URL */
+.btn-paste {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    height: 30px;
+    padding: 0 10px;
+    gap: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    -webkit-app-region: no-drag;
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.btn-paste:hover {
+    background: rgba(153, 51, 255, 0.2);
+    border-color: var(--accent-2);
+    color: var(--text-primary);
+    box-shadow: 0 0 8px rgba(153, 51, 255, 0.3);
+}
+
+.btn-paste:active {
+    transform: translateY(-50%) scale(0.92);
+}
+
+.btn-paste.pasted {
+    background: rgba(34, 197, 94, 0.15);
+    border-color: #22C55E;
+    color: #4ADE80;
 }
 
 .tooltip {
@@ -547,4 +590,182 @@ input[type="url"].valid {
     background: rgba(239, 68, 68, 0.1);
     color: #F87171;
     border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* ── Menú contextual custom ── */
+.context-menu {
+    position: fixed;
+    z-index: 9999;
+    background: rgba(18, 18, 26, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    padding: 6px;
+    min-width: 160px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: ctxFadeIn 0.15s ease-out forwards;
+    -webkit-app-region: no-drag;
+}
+
+@keyframes ctxFadeIn {
+    from { opacity: 0; transform: scale(0.95) translateY(-4px); }
+    to   { opacity: 1; transform: scale(1)   translateY(0); }
+}
+
+.context-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: transparent;
+    border: none;
+    border-radius: var(--radius-sm);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    text-align: left;
+    -webkit-app-region: no-drag;
+}
+
+.context-item:hover {
+    background: rgba(153, 51, 255, 0.15);
+    color: var(--text-primary);
+}
+
+.context-item:active {
+    background: rgba(153, 51, 255, 0.25);
+}
+
+.context-separator {
+    height: 1px;
+    background: var(--glass-border);
+    margin: 4px 6px;
+}
+
+/* ── Tarjeta Sincronización Cookies ── */
+.chrome-sync-card {
+    background: rgba(239, 68, 68, 0.04);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: var(--radius-md);
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-app-region: no-drag;
+}
+
+/* Estado sincronizado (Discreto, compacto y sutil) */
+.chrome-sync-card.synced {
+    background: rgba(255, 255, 255, 0.01);
+    border-color: rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+}
+
+.chrome-sync-card.error {
+    border-color: rgba(239, 68, 68, 0.35);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+.sync-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Punto de estado */
+.sync-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #EF4444;
+    box-shadow: 0 0 8px #EF4444;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+}
+
+/* Pulso rojo si no está sincronizado */
+.chrome-sync-card:not(.synced) .sync-dot {
+    animation: sync-pulse-red 2s infinite;
+}
+
+@keyframes sync-pulse-red {
+    0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(239, 68, 68, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+    }
+}
+
+.chrome-sync-card.synced .sync-dot {
+    background: #4ADE80;
+    box-shadow: none;
+}
+
+.sync-subtitle {
+    font-size: 11px;
+    color: var(--text-primary);
+    line-height: 1.4;
+    transition: all 0.3s;
+}
+
+.chrome-sync-card.synced .sync-subtitle {
+    color: var(--text-secondary);
+}
+
+.btn-sync {
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: var(--radius-sm);
+    color: #FF5C5C;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-body);
+    white-space: nowrap;
+    -webkit-app-region: no-drag;
+}
+
+.btn-sync:hover {
+    background: #EF4444;
+    border-color: #EF4444;
+    color: var(--text-primary);
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+.btn-sync:active {
+    transform: scale(0.96);
+}
+
+/* Botón discreto cuando está sincronizado */
+.chrome-sync-card.synced .btn-sync {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--glass-border);
+    color: var(--text-secondary);
+}
+
+.chrome-sync-card.synced .btn-sync:hover {
+    background: var(--accent-2);
+    border-color: var(--accent-2);
+    color: var(--text-primary);
+    box-shadow: 0 0 10px rgba(153, 51, 255, 0.3);
+}
+
+.btn-sync.syncing {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: rgba(255, 255, 255, 0.02);
 }
